@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="section-head"><div><p class="eyebrow">DATABASE</p><h1>Student Records</h1></div></div>
+<section class="card form-card">
+<form method="POST" class="form-grid">
+<input name="name" placeholder="Student name" required>
+<input name="register_no" placeholder="Register number" required>
+<input name="department" placeholder="Department" required>
+<input name="year" placeholder="Year (1st / 2nd / 3rd / 4th)" required>
+<input name="email" type="email" placeholder="Email">
+<button class="btn">Add Student</button>
+</form>
+</section>
+<section class="card">
+<form class="search"><input name="search" value="{{ search }}" placeholder="Search name, register number or department"><button class="btn">Search</button></form>
+<table><tr><th>Name</th><th>Register No</th><th>Department</th><th>Year</th><th>Email</th><th>Action</th></tr>
+{% for s in students %}<tr><td>{{ s.name }}</td><td>{{ s.register_no }}</td><td>{{ s.department }}</td><td>{{ s.year }}</td><td>{{ s.email }}</td><td><a class="danger" href="/delete/students/{{ s.id }}">Delete</a></td></tr>{% else %}<tr><td colspan="6">No students found.</td></tr>{% endfor %}
+</table></section>
+{% endblock %}

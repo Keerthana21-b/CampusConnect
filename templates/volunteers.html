@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">TEAM MANAGEMENT</p><h1>Volunteers</h1>
+<section class="card form-card"><form method="POST" class="form-grid">
+<select name="student_id" required><option value="">Select student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.name }} - {{ s.register_no }}</option>{% endfor %}</select>
+<select name="event_id" required><option value="">Select event</option>{% for e in events %}<option value="{{ e.id }}">{{ e.event_name }}</option>{% endfor %}</select>
+<input name="role" placeholder="Role (Coordinator / Designer)" required>
+<select name="status"><option>Active</option><option>Pending</option><option>Completed</option></select>
+<button class="btn">Add Volunteer</button>
+</form></section>
+<section class="card"><h2>Volunteer List</h2><table><tr><th>Name</th><th>Register No</th><th>Event</th><th>Role</th><th>Status</th><th>Action</th></tr>{% for v in volunteers %}<tr><td>{{ v.name }}</td><td>{{ v.register_no }}</td><td>{{ v.event_name }}</td><td>{{ v.role }}</td><td><span class="badge">{{ v.status }}</span></td><td><a class="danger" href="/delete/volunteers/{{ v.id }}">Delete</a></td></tr>{% else %}<tr><td colspan="6">No volunteers yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}

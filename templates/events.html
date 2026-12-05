@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">EVENT PLANNER</p><h1>College Events</h1>
+<section class="card form-card"><form method="POST" class="form-grid">
+<input name="event_name" placeholder="Event name" required>
+<input name="event_type" placeholder="Event type (Workshop / Hackathon)" required>
+<input name="event_date" type="date" required>
+<input name="venue" placeholder="Venue" required>
+<input name="coordinator" placeholder="Coordinator name" required>
+<input name="seats" type="number" min="1" placeholder="Total seats" required>
+<button class="btn">Create Event</button>
+</form></section>
+<section class="event-grid">{% for e in events %}<div class="event-card"><div class="event-date">{{ e.event_date }}</div><h3>{{ e.event_name }}</h3><p>{{ e.event_type }}</p><p>📍 {{ e.venue }}</p><p>Coordinator: {{ e.coordinator }}</p><p>Seats: {{ e.seats }}</p><a class="danger" href="/delete/events/{{ e.id }}">Delete</a></div>{% else %}<p>No events created.</p>{% endfor %}</section>
+{% endblock %}

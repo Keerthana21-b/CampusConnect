@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow">EVENT PARTICIPATION</p><h1>Student Registration</h1>
+<section class="card form-card"><form method="POST" class="form-grid">
+<select name="student_id" required><option value="">Select student</option>{% for s in students %}<option value="{{ s.id }}">{{ s.name }} - {{ s.register_no }}</option>{% endfor %}</select>
+<select name="event_id" required><option value="">Select event</option>{% for e in events %}<option value="{{ e.id }}">{{ e.event_name }} - {{ e.event_date }}</option>{% endfor %}</select>
+<button class="btn">Register Student</button>
+</form></section>
+<section class="card"><h2>Recent Registrations</h2><table><tr><th>Student</th><th>Register No</th><th>Event</th><th>Date</th><th>Action</th></tr>{% for r in registrations %}<tr><td>{{ r.name }}</td><td>{{ r.register_no }}</td><td>{{ r.event_name }}</td><td>{{ r.registered_on }}</td><td><a class="danger" href="/delete/registrations/{{ r.id }}">Delete</a></td></tr>{% else %}<tr><td colspan="5">No registrations yet.</td></tr>{% endfor %}</table></section>
+{% endblock %}
